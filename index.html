@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bantubet Sinais</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 16px;
+}
+
+.card {
+  background: #020617;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  color: #22c55e;
+  margin-bottom: 6px;
+}
+
+.prediction {
+  font-size: 36px;
+  font-weight: bold;
+  color: #22c55e;
+  margin: 16px 0;
+}
+
+.timer {
+  font-size: 13px;
+  color: #38bdf8;
+}
+
+button, .afiliado {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+button {
+  background: #334155;
+  color: #fff;
+}
+
+.afiliado {
+  background: #22c55e;
+  color: #052e16;
+  font-weight: bold;
+}
+
+.footer {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 14px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="card">
+  <h1>Bantubet Sinais</h1>
+  <p>Sinais automáticos • Atualiza a cada 10s</p>
+
+  <div id="prediction" class="prediction">2.00x</div>
+  <div id="timer" class="timer">Nova previsão em 10s</div>
+
+  <button onclick="novaPrevisao()">🔄 MUDAR PREVISÃO</button>
+
+  <a class="afiliado"
+     href="https://bantubet.co.ao/affiliates/?btag=2331866"
+     target="_blank">
+     🔥 CRIAR CONTA NA BANTUBET
+  </a>
+
+  <div class="footer">
+    Previsões demonstrativas • Jogue com responsabilidade
+  </div>
+</div>
+
+</div>
+
+<script>
+let tempo = 10;
+
+function gerarNumero() {
+  return (Math.random() * (5 - 1.2) + 1.2).toFixed(2) + "x";
+}
+
+function novaPrevisao() {
+  document.getElementById("prediction").innerText = gerarNumero();
+}
+
+setInterval(() => {
+  tempo--;
+  document.getElementById("timer").innerText =
+    "Nova previsão em " + tempo + "s";
+
+  if (tempo <= 0) {
+    novaPrevisao();
+    tempo = 10;
+  }
+}, 1000);
+
+novaPrevisao();
+</script>
+
+</body>
+</html>
